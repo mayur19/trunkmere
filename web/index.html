@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trunkmere</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Trunkmere</h1>
+    <nav>
+      <button data-view="log" aria-pressed="true">Log</button>
+      <button data-view="blame">Blame</button>
+      <button data-view="diff">Diff</button>
+    </nav>
+    <span id="health" class="status">checking server…</span>
+  </header>
+  <main>
+    <form id="query">
+      <label>Revision <input name="rev" placeholder="changeset ID or main"></label>
+      <label class="for-blame for-history">Path <input name="path" placeholder="services/search/index.go"></label>
+      <label class="for-diff">Against <input name="rev2" placeholder="changeset ID"></label>
+      <button type="submit">Show</button>
+    </form>
+    <section id="result" aria-live="polite"></section>
+  </main>
+  <script type="module" src="dist/app.js"></script>
+</body>
+</html>
