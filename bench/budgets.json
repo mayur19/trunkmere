@@ -1,0 +1,20 @@
+{
+  "machine": "offline Linux, 4 cores, 16 GB RAM, no GPU; full profile only",
+  "budgets": [
+    {"id": "B01", "name": "commit latency p99, 1,000 concurrent committers", "measure": "commit_p99", "unit": "ms", "limit": 25, "max": true, "task": "TM-231"},
+    {"id": "B02", "name": "sustained commits/s on main, non-conflicting", "measure": "commit_rate", "unit": "commits/s", "limit": 3000, "max": false, "task": "TM-232"},
+    {"id": "B03", "name": "sparse checkout, 10k-file slice, cold daemon", "measure": "checkout_cold", "unit": "s", "limit": 2.0, "max": true, "task": "TM-535"},
+    {"id": "B04", "name": "sparse checkout, 10k-file slice, warm daemon", "measure": "checkout_warm", "unit": "s", "limit": 0.3, "max": true, "task": "TM-536"},
+    {"id": "B05", "name": "blame on the deepest file", "measure": "blame_deep", "unit": "ms", "limit": 150, "max": true, "task": "TM-342"},
+    {"id": "B06", "name": "path history (50 entries) p99", "measure": "history_p99", "unit": "ms", "limit": 20, "max": true, "task": "TM-343"},
+    {"id": "B07", "name": "merge base p99", "measure": "merge_base_p99", "unit": "ms", "limit": 5, "max": true, "task": "TM-344"},
+    {"id": "B08", "name": "file at revision p99", "measure": "file_at_p99", "unit": "ms", "limit": 2, "max": true, "task": "TM-345"},
+    {"id": "B09", "name": "ingest the full generated history", "measure": "ingest_full", "unit": "min", "limit": 25, "max": true, "task": "TM-405"},
+    {"id": "B10", "name": "Git ingestion rate", "measure": "git_rate", "unit": "objects/s", "limit": 80000, "max": false, "task": "TM-716"},
+    {"id": "B11", "name": "server resident memory during B02", "measure": "server_rss", "unit": "GB", "limit": 6, "max": true, "task": "TM-233"},
+    {"id": "B12", "name": "daemon-tier hit rate on the CI trace", "measure": "hit_rate_daemon", "unit": "ratio", "limit": 0.99, "max": false, "task": "TM-537"},
+    {"id": "B13", "name": "regional-tier hit rate on the CI trace", "measure": "hit_rate_regional", "unit": "ratio", "limit": 0.99, "max": false, "task": "TM-538"},
+    {"id": "B14", "name": "generate the full history (5M files, 2M changesets)", "measure": "gen_history", "unit": "s", "limit": 2.5, "max": true, "task": "TM-806"},
+    {"id": "B15", "name": "generate the 1M-job CI trace", "measure": "gen_ci", "unit": "s", "limit": 0.15, "max": true, "task": "TM-807"}
+  ]
+}
