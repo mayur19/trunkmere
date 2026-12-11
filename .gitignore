@@ -1,0 +1,7 @@
+/bin/
+/data/
+/out/
+/web/dist/
+/web/node_modules/
+*.test
+.DS_Store
